@@ -1,8 +1,8 @@
 # Glossary
 
-[Start here](START-HERE.md) · [FAQ](FAQ.md) · [Hack 2 home](README.md)
+[Start here](START-HERE.md) · [FAQ](FAQ.md) · [Home](README.md)
 
-Plain definitions for jargon used in Hack 2. Each term has one beginner link. Credit for tools and papers stays with the named authors. Links go to public docs, papers, or project pages already used in this catalog.
+Plain definitions for jargon used in this pack. Each term has one beginner link. Credit for tools and papers stays with the named authors. Links go to public docs, papers, or project pages already used in this catalog.
 
 ## Grid basics
 
@@ -19,7 +19,7 @@ Plain definitions for jargon used in Hack 2. Each term has one beginner link. Cr
 | Generator / dispatch | A power plant, and the decision of how much power it should produce. | [Power Systems Optimization Course](https://github.com/Power-Systems-Optimization-Course/power-systems-optimization) |
 | Voltage | Electric pressure. Operators keep it inside a band so equipment stays safe. | [pandapower power flow](https://www.pandapower.org/start/) |
 | Line loading | How hard a line is working versus its thermal limit. Above 100 percent is overload. | [Grid2Op quickstart](https://grid2op.readthedocs.io/en/latest/quickstart.html) |
-| Power flow / load flow | A calculation of voltages and line flows for a given grid state. | [Hack 1 load flow guide](../hack-1/guides/concepts/load-flow.md) |
+| Power flow / load flow | A calculation of voltages and line flows for a given grid state. | [pandapower power flow](https://www.pandapower.org/start/) |
 | N-1 | A security rule: the grid should survive the loss of any one major part, such as one line. | [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf) |
 | ISO / RTO | Independent System Operator or Regional Transmission Organization. A group that runs a regional wholesale grid. | [FERC electric power markets](https://www.ferc.gov/electric-power-markets) |
 | Balancing authority | An operator that keeps supply and demand matched in its area. EIA-930 reports these areas. | [EIA-930 Grid Monitor](https://www.eia.gov/electricity/gridmonitor) |
@@ -128,7 +128,7 @@ Plain definitions for jargon used in Hack 2. Each term has one beginner link. Cr
 | BA | Balancing authority. See the grid basics table. | [EIA-930 Grid Monitor](https://www.eia.gov/electricity/gridmonitor) |
 | BESS | Battery energy storage system. A battery used on the grid or at a site. | [DOE energy storage](https://www.energy.gov/oe/energy-storage) |
 | EIA-930 | The US hourly grid operations dataset published by the Energy Information Administration. | [EIA-930 Grid Monitor](https://www.eia.gov/electricity/gridmonitor) |
-| EV | Electric vehicle. | [Hack 1 EV and V2G guide](../hack-1/guides/concepts/ev-smart-charging-v2g.md) |
+| EV | Electric vehicle. | [EV2Gym](https://github.com/StavrosOrf/EV2Gym) |
 | GENCO | A GridFM challenge and model family for generator-side grid tasks. | [GridFM GENCO Challenge](https://gridfm.org/porto/challenge/) |
 | GGUF | A file format used by llama.cpp for quantized local models. | [llama.cpp](https://github.com/ggml-org/llama.cpp) |
 | HVDC | High-voltage direct current. A DC link used to move large amounts of power. | [PGLib-OPF HVDC](https://github.com/power-grid-lib/pglib-opf-hvdc) |
@@ -155,8 +155,8 @@ Plain definitions for jargon used in Hack 2. Each term has one beginner link. Cr
 | EV2Gym | An open gym environment for electric-vehicle charging control. | [EV2Gym](https://github.com/StavrosOrf/EV2Gym) |
 | Seasonal naive | A simple forecast that copies the value from the same hour on the previous day or week. | [OpenSTEF](https://github.com/OpenSTEF/openstef) |
 | Pareto front | The set of results where you cannot improve one score without worsening another, such as accuracy versus joules. | [ML.ENERGY leaderboard](https://ml.energy/leaderboard/) |
-| CAISO | California Independent System Operator. Code CISO in the Hack 1 starter CSV. | [Hack 1 starter data](../hack-1/data/grid-hourly-2025/README.md) |
-| ERCOT | Electric Reliability Council of Texas. Code ERCO in the Hack 1 starter CSV. | [Hack 1 starter data](../hack-1/data/grid-hourly-2025/README.md) |
+| CAISO | California Independent System Operator. Code CISO in the CISO hourly CSV. | [CISO hourly data](data/README.md) |
+| ERCOT | Electric Reliability Council of Texas. Code ERCO in EIA-930. | [EIA-930 Grid Monitor](https://www.eia.gov/electricity/gridmonitor) |
 | PJM | A large US regional transmission organization. | [PJM LMP explained](https://learn.pjm.com/three-priorities/buying-and-selling-energy/lmp.aspx) |
 | TSO | Transmission system operator. The group that runs the high-voltage grid. | [L2RPN](https://l2rpn.chalearn.org) |
 | Quantile | A forecast band. The 0.9 quantile is a high guess; the 0.1 quantile is a low guess. | [Chronos-2 quickstart](https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/) |
@@ -169,11 +169,9 @@ Plain definitions for jargon used in Hack 2. Each term has one beginner link. Cr
 
 | Term | Plain meaning | Beginner link |
 |---|---|---|
-| Hack 1 | The first pack in this repo: grid-friendly compute. | [Hack 1 README](../hack-1/README.md) |
-| Hack 2 | This pack: Frontier AI x Energy. | [Hack 2 README](README.md) |
 | Track | One problem family with its own page and catalog slice. | [Start here](START-HERE.md) |
 | Catalog | The credited list of tools, data, papers, people, and contests. | [catalog.json](catalog.json) |
-| Baseline | A simple first score that later work must beat. | [problem statements](problem-statements.md) |
-| Frontier AI | Current high-capability AI systems, including large models and agents. | [Hack 2 README](README.md) |
+| Base case | A simple first run that already works. Teams improve one number and show before vs after. | [Start here](START-HERE.md) |
+| Frontier AI | Current high-capability AI systems, including large models and agents. | [Home](README.md) |
 | LLM | Large language model. A model that reads and writes text, and can edit code. | [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) |
 | Open models | Downloadable models listed in [open-models](open-models/README.md). | [open-models README](open-models/README.md) |

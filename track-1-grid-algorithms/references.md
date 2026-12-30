@@ -1,6 +1,6 @@
 # Track 1 references
 
-[Prep guide](README.md) · [Hack 2 home](../README.md) · [Catalog](../catalog.json) · [Credits](../CREDITS.md)
+[Prep guide](README.md) · [Home](../README.md) · [Catalog](../catalog.json) · [Credits](../CREDITS.md)
 
 Catalog tables for this section. Every entry credits the named authors and organizations. This repo only catalogs them.
 
@@ -164,7 +164,7 @@ _443 catalog entries in this section._
 
 ## Models (Hugging Face and open weights) (0)
 
-_None in this track. See other track pages and `hack-2/catalog.json`._
+_None in this track. See other track pages and `catalog.json`._
 
 ## Datasets (16)
 

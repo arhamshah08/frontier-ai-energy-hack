@@ -1,54 +1,60 @@
-# Hack 2: Frontier AI x Energy
+# Frontier AI x Energy
 
-Prep guide for participants. Pick one track. The catalog is a reference.
+Open-models hackathon pack: three tracks, a runnable base case on each, and credited references.
 
-Repo index: [Hack 1 and Hack 2](../README.md). Questions: **arhams@stanford.edu**.
+This pack grew out of the [energy-hack resource pack](https://github.com/arhamshah08/energy-hack).
 
-## Pick a track
+## Tracks
 
-| Track | The case | Your goal | Open |
+Each track gives a base case that already runs. Improve it on one number of your choice and show before vs after. Example challenges are starting points. Teams may bring their own problem within the theme.
+
+| Track | Case | Goal | Open |
 |---|---|---|---|
-| 1. Grid algorithms | Operators need AC-OPF solves that stay feasible and finish on time. | Beat the locked baseline on PGLib-OPF cases. | [track-1-grid-algorithms](track-1-grid-algorithms/README.md) |
-| 2. Intelligence per joule | Model serving costs energy; useful answers per joule matter. | Maximize accuracy per joule on a fixed task set. | [track-2-intelligence-per-joule](track-2-intelligence-per-joule/README.md) |
-| 3. Self-driving grid | A simulated grid fails if lines stay overloaded. | Survive the most Grid2Op scenarios. | [track-3-self-driving-grid](track-3-self-driving-grid/README.md) |
+| 1. Grid algorithms | Operators need AC-OPF or unit commitment that stays feasible and finishes on time. | Improve one number on a running solver case. | [track-1-grid-algorithms](track-1-grid-algorithms/README.md) |
+| 2. Intelligence per joule | Model serving costs energy; useful answers per joule matter. | Improve one number on a measured task set. | [track-2-intelligence-per-joule](track-2-intelligence-per-joule/README.md) |
+| 3. Self-driving grid | A simulated grid fails if lines stay overloaded. | Improve one number on a Grid2Op sandbox run. | [track-3-self-driving-grid](track-3-self-driving-grid/README.md) |
 
-Shared toolbox: [open models](open-models/README.md) for downloadable forecasts and grid models.
-
-This repo does not publish an official Hack 2 judging sheet. Each track page states a practice goal. Values that are not already in this repo are marked **proposed**.
-
-## How to submit
-
-Submit on Devpost. Link: **TBD**. Put everything else on that Devpost entry: GitHub repo, `results.json` from the benchmark harness, demo video, and slides. The benchmark harness and the `results.json` fields are **TBD**.
-
-1. Open the Devpost page (link **TBD**) and start a draft entry.
-2. Link the GitHub repo.
-3. Add `results.json` from the benchmark harness.
-4. Add a demo video and slides.
-5. Submit the draft by the checkpoint (time **TBD**).
-6. Submit the final Devpost entry at code freeze (time **TBD**).
-
-Event sequence, with no dates in this repo yet: draft submission by the checkpoint, final Devpost deadline at code freeze, benchmark runs on linked repos, expo judging, finalists, awards.
+Shared toolbox: [open models](open-models/README.md). Base case: Chronos-2 24h CISO forecast vs seasonal naive.
 
 ## How to prepare
 
-1. Read [START-HERE.md](START-HERE.md).
-2. Open one track page. Read the case and the goal.
-3. Run that track's first baseline and write down the number.
-4. Read the 3 to 5 must-read links on the track page.
-5. Pick one approach, then one row from [problem-statements.md](problem-statements.md).
+1. Read [START-HERE.md](START-HERE.md) and pick one track.
+2. Run that track's base case and write down the number.
+3. Change one thing, run again, and keep before vs after.
+4. Use [problem-statements.md](problem-statements.md) only as starting points.
 
 Jargon: [GLOSSARY.md](GLOSSARY.md). Common questions: [FAQ.md](FAQ.md).
+
+## How to submit
+
+Submit on Devpost. Link: **TBD**. The entry links the GitHub repo, `results.json`, a demo video, and slides.
+
+1. Draft by the checkpoint.
+2. Final at code freeze.
+3. Benchmark on linked repos.
+4. Expo judging.
+5. Finalists.
+6. Awards.
+
+No dates are published in this repo yet.
 
 ## References
 
 | Page | What it holds |
 |---|---|
 | [catalog.json](catalog.json) | 1,179 credited entries |
-| [competitions.md](competitions.md) | 32 contests, prizes, and hackathons |
-| [talks-and-posts.md](talks-and-posts.md) | 144 public posts |
-| [who-built-what.md](who-built-what.md) | 52 builders |
-| [problem-statements.md](problem-statements.md) | 20 practice problems |
-| [CREDITS.md](CREDITS.md) | Sources mined |
 | Track tables | [Track 1](track-1-grid-algorithms/references.md), [Track 2](track-2-intelligence-per-joule/references.md), [Track 3](track-3-self-driving-grid/references.md), [open models](open-models/references.md) |
+| [competitions.md](competitions.md) | Contests, prizes, and hackathons |
+| [problem-statements.md](problem-statements.md) | Starting-point problems |
+| [talks-and-posts.md](talks-and-posts.md) | Public posts |
+| [who-built-what.md](who-built-what.md) | Builders |
 
-Agents: read [AGENTS.md](AGENTS.md) and [llms.txt](llms.txt).
+## Add your case
+
+Organizers, sponsors, and participants can propose a case or a reference. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Credits, license, feedback
+
+All catalog entries credit the original authors. See [CREDITS.md](CREDITS.md). Catalog text is CC BY 4.0. Scripts are MIT. See [LICENSE](LICENSE).
+
+Questions and corrections: **arhams@stanford.edu**.

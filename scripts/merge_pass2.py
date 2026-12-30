@@ -12,8 +12,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path("/workspace")
-CAT_PATH = ROOT / "hack-2" / "catalog.json"
+ROOT = Path(__file__).resolve().parents[1]
+CAT_PATH = ROOT / "catalog.json"
 CANDS = json.loads(Path("/tmp/hack2-pass2/candidates.json").read_text())
 EXISTING = json.loads(CAT_PATH.read_text())
 UA = "Mozilla/5.0 (compatible; energy-hack-catalog/2.0; research)"

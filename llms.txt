@@ -1,6 +1,6 @@
-# Hack 2: Frontier AI x Energy
+# Frontier AI x Energy
 
-> Prep guide for three tracks: grid algorithms, intelligence per joule, and the self-driving grid. Open models are a shared toolbox. The catalog is a reference.
+> Open-models hackathon pack: three tracks, a runnable base case on each, and credited references. Open models are a shared toolbox. The catalog is a reference.
 
 Agents: read AGENTS.md, then the matching track README. Humans: start at START-HERE.md.
 
@@ -9,7 +9,8 @@ Agents: read AGENTS.md, then the matching track README. Humans: start at START-H
 
 ## Core
 - [START HERE](START-HERE.md)
-- [Chooser](README.md)
+- [Home](README.md)
+- [Contributing](CONTRIBUTING.md)
 - [FAQ](FAQ.md)
 - [Glossary](GLOSSARY.md)
 - [catalog.json](catalog.json)
@@ -18,6 +19,7 @@ Agents: read AGENTS.md, then the matching track README. Humans: start at START-H
 - [Track 2](track-2-intelligence-per-joule/README.md)
 - [Track 3](track-3-self-driving-grid/README.md)
 - [Open models toolbox](open-models/README.md)
+- [CISO hourly data](data/README.md)
 - [competitions](competitions.md)
 - [problem statements](problem-statements.md)
 - [talks and posts](talks-and-posts.md)

@@ -17,7 +17,7 @@ from pathlib import Path
 OUT = Path("/tmp/hack2-pass2")
 OUT.mkdir(parents=True, exist_ok=True)
 UA = "Mozilla/5.0 (compatible; energy-hack-catalog/2.0; research)"
-EXISTING = json.loads(Path("/workspace/hack-2/catalog.json").read_text())
+EXISTING = json.loads((Path(__file__).resolve().parents[1] / "catalog.json").read_text())
 SEEN_URL = {e["url"].rstrip("/").lower() for e in EXISTING}
 SEEN_GH = set()
 for e in EXISTING:

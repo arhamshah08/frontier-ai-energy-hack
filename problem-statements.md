@@ -1,10 +1,10 @@
 # Problem statements
 
-[Start here](START-HERE.md) · [Hack 2 home](README.md) · [Competitions](competitions.md) · [FAQ](FAQ.md)
+[Start here](START-HERE.md) · [Home](README.md) · [Competitions](competitions.md) · [FAQ](FAQ.md)
 
-Concrete 24-hour problems drawn from public competitions, papers, and operator pain points. Each row names data, a baseline, a metric, and a scope that fits one day.
+Starting-point problems drawn from public competitions, papers, and operator pain points. Each row names data, a baseline, a metric, and a scope that fits one day.
 
-If you are new, run the first baseline on your track page before you pick a row. Then change one thing and measure again.
+These rows are examples. Teams may bring their own problem within the theme. If you are new, run the base case on your track page first. Then change one thing and measure again.
 
 ## Track 1: Grid algorithms
 
