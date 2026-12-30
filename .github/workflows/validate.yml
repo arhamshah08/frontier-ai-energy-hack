@@ -13,6 +13,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate catalog
-        run: python3 scripts/validate.py
+        run: python3 tools/scripts/validate.py
       - name: Check relative links
-        run: python3 scripts/check_links.py
+        run: python3 tools/scripts/check_links.py

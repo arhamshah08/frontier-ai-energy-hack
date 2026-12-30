@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Frontier AI x Energy: participant prep</title>
+  <style>
+    @font-face {
+      font-family: "Epilogue";
+      src: url("fonts/Epilogue.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    @page { size: letter; margin: 0.32in 0.36in 0.28in; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Epilogue", "Liberation Sans", sans-serif;
+      color: #1b2430;
+      font-size: 8.4pt;
+      line-height: 1.28;
+      background: #fff;
+    }
+    h1 {
+      margin: 0;
+      font-size: 15.5pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0d3b4c;
+    }
+    .kicker {
+      margin: 0 0 2px;
+      color: #1f6f8b;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .lead {
+      margin: 4px 0 8px;
+      font-size: 8.6pt;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .card {
+      border: 1px solid #d5e3ea;
+      border-radius: 6px;
+      padding: 6px 8px 7px;
+      background: #f7fbfc;
+      break-inside: avoid;
+    }
+    .card.wide { grid-column: 1 / -1; }
+    .card h2 {
+      margin: 0 0 3px;
+      font-size: 9.4pt;
+      color: #0d3b4c;
+      font-weight: 700;
+    }
+    .base {
+      margin: 0 0 4px;
+      font-size: 8pt;
+    }
+    .label {
+      margin: 3px 0 1px;
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: #1f6f8b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    ul { margin: 0; padding-left: 14px; }
+    li { margin: 0 0 1px; }
+    a { color: #0d4f68; text-decoration: none; }
+    .meta { color: #4a5966; }
+    .bottom {
+      display: grid;
+      grid-template-columns: 1fr 78px;
+      gap: 10px;
+      margin-top: 7px;
+      align-items: start;
+    }
+    .check {
+      border-top: 2px solid #1f6f8b;
+      padding-top: 5px;
+    }
+    .check h2 {
+      margin: 0 0 3px;
+      font-size: 9.2pt;
+      color: #0d3b4c;
+    }
+    .qr { text-align: center; }
+    .qr img { width: 72px; height: 72px; }
+    .qr span { display: block; font-size: 6.6pt; color: #4a5966; margin-top: 2px; }
+    .repo { margin: 3px 0 0; font-size: 7.6pt; }
+  </style>
+</head>
+<body>
+  <p class="kicker">MIT x Stanford · 24 hours</p>
+  <h1>Frontier AI x Energy: one-page prep</h1>
+  <p class="lead">Theme: open models and AI, used across all three tracks. Teams pick a track, run the base case that already works, then beat the base case on the metric they care about most: cost, speed, energy, or reliability. Show before vs after. Submit on Devpost (link TBD) with the GitHub repo, results.json, a demo video, and slides.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Track 1. Algorithms That Write Better Grid Algorithms</h2>
+      <p class="base"><strong>Base case:</strong> pandapower case14 AC-OPF, cost near 8081.53 on pandapower 3.5 (Fraunhofer IEE / University of Kassel).</p>
+      <p class="base">Beat the base case on the metric you care about most: cost, speed, feasibility, or optimality gap.</p>
+      <p class="label">Learn in 1 hour</p>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=Yr1kbZxJ3Eo">AC Power Flow (2 of 8)</a> · lanl-ansi · 23:14</li>
+        <li><a href="https://www.youtube.com/watch?v=_ILr-0MkRug">AC Optimal Power Flow (3 of 8)</a> · lanl-ansi · 12:19</li>
+        <li><a href="https://www.youtube.com/watch?v=-NZHOlRYuzM">pandapower Simple Optimal Powerflow</a> · pandapower · 6:29</li>
+      </ul>
+      <p class="label">Hands-on</p>
+      <ul>
+        <li><a href="https://www.pandapower.org/start/">pandapower getting started</a> · Fraunhofer IEE / University of Kassel</li>
+        <li><a href="https://github.com/lanl-ansi/tutorial-grid-science">LANL tutorial-grid-science</a> · Los Alamos National Laboratory</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Track 2. Intelligence per Joule</h2>
+      <p class="base"><strong>Base case:</strong> CodeCarbon on a fixed task set. Record accuracy, joules, and accuracy per joule (CodeCarbon / ML CO2 Initiative).</p>
+      <p class="base">Beat the base case on the metric you care about most: accuracy, joules, accuracy per joule, or latency.</p>
+      <p class="label">Learn in 1 hour</p>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=eXdVDhOGqoE">AI Is Dangerous, but Not for the Reasons You Think</a> · Sasha Luccioni, TED · 10:19</li>
+        <li><a href="https://www.youtube.com/watch?v=veM3x9Lhw2A">Energy-Efficient Deep Learning with PyTorch and Zeus</a> · Jae-Won Chung, PyTorch Foundation · 12:57</li>
+        <li><a href="https://www.youtube.com/watch?v=TLvG18QQp0I">Maximizing intelligence per watt</a> · Avanika Narayan and Jon Saad-Falcon, Foundation Capital · 26:14</li>
+      </ul>
+      <p class="label">Hands-on</p>
+      <ul>
+        <li><a href="https://docs.codecarbon.io/latest/tutorials/first-tracking/">CodeCarbon first tracking</a> · CodeCarbon / ML CO2 Initiative</li>
+        <li><a href="https://ml.energy/zeus/getting_started/">Zeus getting started</a> · ML.ENERGY</li>
+      </ul>
+    </section>
+
+    <section class="card wide">
+      <h2>Track 3. The Self-Driving Grid</h2>
+      <p class="base"><strong>Base case:</strong> Grid2Op do-nothing agent on l2rpn_case14_sandbox. Quiet start survives 50 steps (RTE France / Grid2Op).</p>
+      <p class="base">Beat the base case on the metric you care about most: steps survived, line loading, or decision time.</p>
+      <p class="label">Learn in 1 hour</p>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=YBcRzIAFDYU">Neural Solvers for Power Transmission Problems</a> · Isabelle Guyon, NAS Colloquia · 20:59</li>
+        <li><a href="https://www.youtube.com/watch?v=xlqS-CzvMwk">Behavior Analysis of best AI agents from L2RPN NeurIPS</a> · Antoine Marot · 10:42</li>
+      </ul>
+      <p class="label">Hands-on</p>
+      <ul>
+        <li><a href="https://grid2op.readthedocs.io/en/latest/quickstart.html">Grid2Op quickstart</a> · RTE France / Grid2Op</li>
+        <li><a href="https://github.com/Grid2op/grid2op">Grid2Op notebooks and repo</a> · RTE France / Grid2Op</li>
+        <li>Optional: <a href="https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/">Chronos-2 quickstart</a> · Amazon Science, if a forecast should feed the agent</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="bottom">
+    <div class="check">
+      <h2>Before the event</h2>
+      <ul>
+        <li>Install Python 3.10 or newer and create a venv.</li>
+        <li>Pick one track. Run its base case. Keep the printed score.</li>
+        <li>Change one thing. Run again. Keep before vs after.</li>
+        <li>Watch the 1-hour videos for that track if the words are new.</li>
+        <li>Credit every tool. Names are on the track references pages.</li>
+      </ul>
+      <p class="repo">Repo: <a href="https://github.com/arhamshah08/frontier-ai-energy-hack">github.com/arhamshah08/frontier-ai-energy-hack</a> · Questions: arhams@stanford.edu</p>
+    </div>
+    <div class="qr">
+      <img src="qr-repo.png" alt="QR code for the GitHub repo">
+      <span>Scan for the repo</span>
+    </div>
+  </div>
+</body>
+</html>

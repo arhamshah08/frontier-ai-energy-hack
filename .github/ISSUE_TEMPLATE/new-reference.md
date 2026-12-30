@@ -16,7 +16,7 @@ labels: ["new-reference"]
 - [ ] Track 1: Grid algorithms
 - [ ] Track 2: Intelligence per joule
 - [ ] Track 3: Self-driving grid
-- [ ] Open models
+- [ ] Open models catalog slice
 
 ## Category
 

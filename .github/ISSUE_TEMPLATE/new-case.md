@@ -19,7 +19,6 @@ Name or org (optional):
 - [ ] Track 1: Grid algorithms
 - [ ] Track 2: Intelligence per joule
 - [ ] Track 3: Self-driving grid
-- [ ] Open models toolbox
 - [ ] A new theme inside Frontier AI x Energy
 
 ## Case
@@ -30,9 +29,9 @@ One or two sentences: who has the problem, and why it matters.
 
 What command, dataset, or simulator should a team run first? Link public docs.
 
-## One number to improve
+## Metric to improve
 
-Which number should a team report before vs after?
+Which metric should a team report before vs after? Examples: cost, speed, energy, or reliability.
 
 ## License and access
 
