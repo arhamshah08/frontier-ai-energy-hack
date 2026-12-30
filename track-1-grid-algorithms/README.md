@@ -1,71 +1,39 @@
 # Track 1: Grid algorithms
 
-[Start here](../START-HERE.md) · [Hack 2 home](../README.md) · [FAQ](../FAQ.md) · [Glossary](../GLOSSARY.md) · [References](references.md) · [Credits](../CREDITS.md)
+[Start here](../START-HERE.md) · [Home](../README.md) · [FAQ](../FAQ.md) · [Glossary](../GLOSSARY.md) · [References](references.md) · [Credits](../CREDITS.md)
 
-Prep guide for participants. The catalog tables live in [references.md](references.md).
+Prep guide for participants. Catalog tables live in [references.md](references.md). Example challenges are starting points. You may bring your own problem within this theme.
 
 ## The case
 
-A grid operator has to choose generator setpoints that serve every load at low cost, without overloading lines or pushing voltages out of range. That math is AC optimal power flow (AC-OPF). Operators and planning teams solve it many times a day, and they also solve related unit-commitment problems that decide which plants run.
+A grid operator has to choose generator setpoints that serve every load at low cost, without overloading lines or pushing voltages out of range. That math is AC optimal power flow (AC-OPF). Related unit-commitment problems decide which plants run.
 
 Who has the problem: grid operators, and the teams that write their planning software.
 
 Why it matters: a slow or failed solve delays a plan. A cheap answer that breaks a line or voltage limit is not usable.
 
-What exists today: nonlinear solvers such as Ipopt, often through [pandapower](https://github.com/e2nIEE/pandapower) or [PowerModels.jl](https://github.com/lanl-ansi/PowerModels.jl). Public test cases live in [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf) and [PGLib-UC](https://github.com/power-grid-lib/pglib-uc). Research on learned warm starts and evolved heuristics is listed in the references.
+What exists today: nonlinear solvers such as Ipopt, often through [pandapower](https://github.com/e2nIEE/pandapower) or [PowerModels.jl](https://github.com/lanl-ansi/PowerModels.jl). Public test cases live in [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf) and [PGLib-UC](https://github.com/power-grid-lib/pglib-uc).
 
 New words: OPF, AC-OPF, unit commitment, PGLib. Plain definitions are in [GLOSSARY.md](../GLOSSARY.md).
 
-## Your goal
+## Base case
 
-Beat the locked baseline on PGLib-OPF cases: keep every case feasible, then lower cost or solve time.
+Run one of these. Both already work on a laptop.
 
-| Item | Value |
+| Base case | What you get |
 |---|---|
-| Deliverable | A Devpost entry that links the GitHub repo, `results.json` from the benchmark harness, a demo video, and slides. The repo holds the solver script and the case scores |
-| Metric | Feasibility first, then optimality gap and solve time versus the locked baseline |
-| First locked number | pandapower AC-OPF cost near `8081.53` on the built-in IEEE 14-bus case (pandapower 3.5) |
-| Later locked baseline | The same public PGLib-OPF cases solved with a classical solver such as HiGHS or Ipopt |
+| pandapower `case14` AC-OPF | Cost near `8081.53` on pandapower 3.5 |
+| A small unit commitment instance | Cost and feasibility on a tiny plant set |
 
-This repo does not publish an official Hack 2 judging sheet. The deliverable and metric above come from [problem-statements.md](../problem-statements.md) (warm-start AC-OPF; PGLib cases) and the Track 1 build path. The exact held-out case list for a final score is **proposed**.
+The ask: improve the base case on one number of your choice and show before vs after. Examples: cost, solve time, feasibility, or optimality gap.
 
-## How to submit
+This repo does not publish an official judging sheet.
 
-Submit on Devpost. Link: **TBD**. Put everything else on that Devpost entry: GitHub repo, `results.json` from the benchmark harness, demo video, and slides. The benchmark harness and the `results.json` fields are **TBD**.
+### pandapower case14 AC-OPF
 
-1. Open the Devpost page (link **TBD**) and start a draft entry.
-2. Link the GitHub repo.
-3. Add `results.json` from the benchmark harness.
-4. Add a demo video and slides.
-5. Submit the draft by the checkpoint (time **TBD**).
-6. Submit the final Devpost entry at code freeze (time **TBD**).
+Use [pandapower](https://github.com/e2nIEE/pandapower), credited to Fraunhofer IEE and the University of Kassel. Install from the official [getting started](https://www.pandapower.org/start/) page: `pip install pandapower[all]`. AC optimal power flow uses `pp.runopp`, documented in [Optimization with PYPOWER](https://pandapower.readthedocs.io/en/stable/opf/pypower_run.html).
 
-Event sequence, with no dates in this repo yet:
-
-1. Draft submission by the checkpoint.
-2. Final Devpost deadline at code freeze.
-3. Benchmark runs on the linked repos.
-4. Expo judging.
-5. Finalists.
-6. Awards.
-
-## Given to you
-
-| What | Where |
-|---|---|
-| Starter simulator | Built-in IEEE 14-bus case in pandapower |
-| Public benchmark | [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf) and [PGLib-UC](https://github.com/power-grid-lib/pglib-uc) |
-| Public contest data | [ARPA-E GO Competition](https://data.openei.org/submissions/5997) cases |
-| Learned-solver data | [OPFData](https://huggingface.co/datasets/aigrids/OPFData) |
-| Shared models | [open models toolbox](../open-models/README.md) |
-| Public practice cases | IEEE 14-bus, then any public PGLib-OPF case you download |
-| Hidden final tests | **Proposed.** This repo does not publish a hidden Hack 2 test set |
-
-### Your first runnable baseline
-
-Use [pandapower](https://github.com/e2nIEE/pandapower), credited to Fraunhofer IEE and the University of Kassel. Install from the official [getting started](https://www.pandapower.org/start/) page: `pip install pandapower[all]`. Power flow uses `pp.runpp`. AC optimal power flow uses `pp.runopp`, documented in [Optimization with PYPOWER](https://pandapower.readthedocs.io/en/stable/opf/pypower_run.html).
-
-You need Python 3.10 or newer and a laptop CPU. Run these commands from a virtual environment:
+You need Python 3.10 or newer and a laptop CPU.
 
 ```bash
 python3 -m venv .venv
@@ -88,17 +56,71 @@ PY
 
 On Windows, activate with `.venv\Scripts\activate`.
 
-You should see `power flow converged: True` and an AC-OPF cost near `8081.53` on pandapower 3.5. The built-in IEEE 14-bus case is lightly loaded, so max line loading can be only a few percent. Write those numbers down. That is your first baseline.
+You should see `power flow converged: True` and an AC-OPF cost near `8081.53` on pandapower 3.5. Write those numbers down.
 
-A later step is to solve a public [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf) case and log cost and runtime.
+### Small unit commitment instance
 
-## How to prepare before the event
+A tiny 3-unit, 4-hour instance is enough to start. This script uses only the Python standard library.
 
-1. Install Python 3.10 or newer and run the baseline above.
-2. Solve one public [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf) case and write down cost, runtime, and feasibility.
-3. Read the must-read list below.
-4. Pick one approach: warm start, learned variable fixing, or an evolved heuristic.
-5. Skim [problem-statements.md](../problem-statements.md) Track 1 and keep one row.
+```bash
+python3 - <<'PY'
+# 3 units, 4 hours. Cost = no-load if on + marginal * output.
+units = [
+    {"name": "A", "pmin": 10, "pmax": 50, "noload": 100, "marg": 20},
+    {"name": "B", "pmin": 5, "pmax": 40, "noload": 80, "marg": 30},
+    {"name": "C", "pmin": 5, "pmax": 30, "noload": 50, "marg": 40},
+]
+demand = [40, 70, 90, 60]
+
+def dispatch(on, load):
+    order = sorted(on, key=lambda u: u["marg"])
+    left = load
+    cost = 0.0
+    for u in on:
+        cost += u["noload"]
+    for u in order:
+        take = min(u["pmax"], max(u["pmin"], left) if left > 0 else 0)
+        if left <= 0:
+            take = 0
+        take = min(u["pmax"], left)
+        if 0 < take < u["pmin"]:
+            return None
+        cost += u["marg"] * take
+        left -= take
+    return None if left > 1e-9 else cost
+
+# Base case: keep every unit on in every hour.
+total = 0.0
+for load in demand:
+    c = dispatch(units, load)
+    if c is None:
+        raise SystemExit("infeasible")
+    total += c
+print("hours:", len(demand))
+print("all-on UC cost:", round(total, 2))
+print("feasible:", True)
+PY
+```
+
+Write down the all-on cost. A later step can turn units off, add a MIP solver such as [HiGHS](https://github.com/ERGO-Code/HiGHS), or solve a public [PGLib-UC](https://github.com/power-grid-lib/pglib-uc) case.
+
+## Starting points
+
+These are examples, not a required list.
+
+- Warm-start AC-OPF with a learned guess.
+- Beat a classical solver on a public PGLib-OPF case without breaking feasibility.
+- Add one variable-fixing rule to a unit commitment solve.
+- Score an ML OPF surrogate on topology changes.
+- Bring your own grid-algorithms problem and a before vs after number.
+
+More rows: [problem-statements.md](../problem-statements.md).
+
+## How to prepare
+
+1. Install Python 3.10 or newer and run one base case above.
+2. Change one thing and record before vs after.
+3. Optional: read the must-read list.
 
 Must-read (5):
 
@@ -111,10 +133,18 @@ Must-read (5):
 ## Approaches that have worked
 
 - Classical OPF on public cases: [PowerModels.jl](https://github.com/lanl-ansi/PowerModels.jl) with [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf).
-- GO Competition solvers: Challenge 1 winners included gollnlp (LLNL). Data: [Challenge 1](https://data.openei.org/submissions/6153). Later rounds: [Challenge 3 notes](https://arxiv.org/abs/2411.12033).
+- GO Competition solvers: Challenge 1 winners included gollnlp (LLNL). Data: [Challenge 1](https://data.openei.org/submissions/6153).
 - Learned feasible setpoints: [DC3](https://github.com/locuslab/DC3) and the [DC3 paper](https://arxiv.org/abs/2104.12225).
-- Predict and fix unit-commitment binaries: [Learning to Fix](https://arxiv.org/abs/2609.39396), winner of the [EPRI AI-ccelerating Unit Commitment](https://arxiv.org/abs/2609.39396) challenge.
+- Predict and fix unit-commitment binaries: [Learning to Fix](https://arxiv.org/abs/2609.39396).
 - Evolve a scored heuristic: [FunSearch for unit commitment](https://arxiv.org/abs/2506.12495) and [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve).
+
+## Add your case
+
+Organizers, sponsors, and participants can propose a case or a reference. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## How to submit
+
+Submit on Devpost. Link: **TBD**. The entry links the GitHub repo, `results.json`, a demo video, and slides. Sequence: draft by checkpoint, final at code freeze, benchmark on linked repos, expo judging, finalists, awards. No dates in this repo yet.
 
 ## References
 

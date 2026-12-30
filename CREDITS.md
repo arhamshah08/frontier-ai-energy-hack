@@ -1,12 +1,16 @@
 # Credits
 
-[Start here](START-HERE.md) · [Hack 2 home](README.md)
+[Start here](START-HERE.md) · [Home](README.md)
 
 This catalog lists other people's work. Names, licenses, and links belong to the cited authors and organizations.
 
+This pack grew out of the [energy-hack resource pack](https://github.com/arhamshah08/energy-hack).
+
 ## Landscape seed
 
-The first Hack 2 entries came from the Frontier AI x Energy landscape page supplied with this task: learning resources, 24-hour build paths, repos, papers, people, communities, and foundation models for the three tracks.
+The first catalog entries came from the Frontier AI x Energy landscape page: learning resources, 24-hour build paths, repos, papers, people, communities, and foundation models for the three tracks.
+
+The CISO hourly file in `data/` is public-domain EIA-930 demand, cleaned for the Chronos-2 base case.
 
 ## Lists and directories mined
 

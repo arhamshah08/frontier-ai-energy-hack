@@ -1,6 +1,6 @@
 # Track 2 references
 
-[Prep guide](README.md) · [Hack 2 home](../README.md) · [Catalog](../catalog.json) · [Credits](../CREDITS.md)
+[Prep guide](README.md) · [Home](../README.md) · [Catalog](../catalog.json) · [Credits](../CREDITS.md)
 
 Catalog tables for this section. Every entry credits the named authors and organizations. This repo only catalogs them.
 

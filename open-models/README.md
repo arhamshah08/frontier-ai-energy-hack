@@ -1,10 +1,10 @@
 # Open models toolbox
 
-[Start here](../START-HERE.md) · [Hack 2 home](../README.md) · [FAQ](../FAQ.md) · [Glossary](../GLOSSARY.md) · [References](references.md) · [Credits](../CREDITS.md)
+[Start here](../START-HERE.md) · [Home](../README.md) · [FAQ](../FAQ.md) · [Glossary](../GLOSSARY.md) · [References](references.md) · [Credits](../CREDITS.md)
 
-Shared toolbox for the three Hack 2 tracks. Downloadable grid and time-series models live here. Tracks 1, 2, and 3 link to this page when a forecast or a grid foundation model helps. The catalog tables are in [references.md](references.md).
+Shared toolbox for the three tracks. Downloadable grid and time-series models live here. Tracks 1, 2, and 3 link to this page when a forecast or a grid foundation model helps. Catalog tables are in [references.md](references.md).
 
-This is a toolbox. Pick a Hack 2 track first: [Track 1](../track-1-grid-algorithms/README.md), [Track 2](../track-2-intelligence-per-joule/README.md), or [Track 3](../track-3-self-driving-grid/README.md).
+This is a toolbox. Pick a track first: [Track 1](../track-1-grid-algorithms/README.md), [Track 2](../track-2-intelligence-per-joule/README.md), or [Track 3](../track-3-self-driving-grid/README.md). Example challenges are starting points. You may bring your own problem within the theme.
 
 ## What you can take from here
 
@@ -16,11 +16,17 @@ This is a toolbox. Pick a Hack 2 track first: [Track 1](../track-1-grid-algorith
 
 Read the license on every model card. Some Moirai weights are non-commercial.
 
-## Your first runnable baseline
+## Base case
 
-Use [Chronos](https://github.com/amazon-science/chronos-forecasting), credited to Amazon Science. The current package install is `pip install "chronos-forecasting>=3.0"` from the [Chronos README](https://github.com/amazon-science/chronos-forecasting). Pandas is required for `predict_df` (`pip install 'pandas[pyarrow]'` on the package page). Load Chronos-2 with `BaseChronosPipeline.from_pretrained("amazon/chronos-2")`. The [Chronos-2 quickstart](https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/) says CPU works with `device_map="cpu"`. The catalog model card is [amazon/chronos-2](https://huggingface.co/amazon/chronos-2).
+Chronos-2 24h CISO forecast vs seasonal naive. The CISO series is in [data/ciso_hourly_2025.csv](../data/ciso_hourly_2025.csv), public-domain EIA-930 data. See [data/README.md](../data/README.md).
 
-You need Python 3.10 or newer, a laptop CPU, and internet for the first weight download. A GPU is faster and optional. Run from the **repo root** so the Hack 1 starter CSV path works. That file is public-domain EIA-930 data cleaned in [hack-1/data/grid-hourly-2025](../../hack-1/data/grid-hourly-2025/README.md).
+The ask: improve the base case on one number of your choice and show before vs after. Examples: MAE, RMSE, or runtime versus seasonal naive.
+
+### Chronos-2 vs seasonal naive
+
+Use [Chronos](https://github.com/amazon-science/chronos-forecasting), credited to Amazon Science. Install `pip install "chronos-forecasting>=3.0"` from the [Chronos README](https://github.com/amazon-science/chronos-forecasting). Pandas is required for `predict_df`. Load Chronos-2 with `BaseChronosPipeline.from_pretrained("amazon/chronos-2")`. The [Chronos-2 quickstart](https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/) says CPU works with `device_map="cpu"`.
+
+You need Python 3.10 or newer, a laptop CPU, and internet for the first weight download. A GPU is faster and optional. Run from the repo root.
 
 ```bash
 python3 -m venv .venv
@@ -33,38 +39,57 @@ from chronos import BaseChronosPipeline
 
 pipeline = BaseChronosPipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
 
-df = pd.read_csv(
-    "hack-1/data/grid-hourly-2025/us_grid_hourly_2025.csv",
-    parse_dates=["utc_time_end"],
-)
-ciso = df[df.ba == "CISO"].sort_values("utc_time_end").tail(24 * 14)
+df = pd.read_csv("data/ciso_hourly_2025.csv", parse_dates=["utc_time_end"])
+ciso = df.sort_values("utc_time_end")
+holdout = ciso.tail(24)
+history = ciso.iloc[:-24]
+context = history.tail(24 * 14)
+actual = holdout["demand_mw"].astype(float).to_numpy()
+naive = history.tail(24)["demand_mw"].astype(float).to_numpy()
+
 context_df = pd.DataFrame({
     "item_id": "CISO",
-    "timestamp": ciso["utc_time_end"].dt.tz_localize(None),
-    "target": ciso["demand_mw"].astype(float),
+    "timestamp": context["utc_time_end"].dt.tz_localize(None),
+    "target": context["demand_mw"].astype(float),
 })
 pred_df = pipeline.predict_df(
     context_df,
     prediction_length=24,
     quantile_levels=[0.1, 0.5, 0.9],
 )
+forecast = pred_df["0.5"].astype(float).to_numpy()
+mae_model = abs(forecast - actual).mean()
+mae_naive = abs(naive - actual).mean()
 print("forecast rows:", len(pred_df))
-print(pred_df[["timestamp", "0.1", "0.5", "0.9"]].head())
-print("median forecast mean MW:", round(float(pred_df["0.5"].mean()), 1))
+print("Chronos-2 MAE MW:", round(float(mae_model), 1))
+print("seasonal naive MAE MW:", round(float(mae_naive), 1))
 PY
 ```
 
 On Windows, activate with `.venv\Scripts\activate`.
 
-You should see 24 forecast rows for California ISO (CISO) demand, with 0.1, 0.5, and 0.9 quantiles. The first download of Chronos-2 is about 120 million parameters. Write down the median forecast. A later baseline is a seasonal naive guess: the demand from the same hour one day earlier.
+You should see 24 forecast rows and two MAE numbers. Write both down. Seasonal naive copies demand from the same hour one day earlier.
 
-The Chronos README now also documents Chronos-3. This first baseline stays on Chronos-2 because that model card is already in this catalog and runs on CPU.
+The Chronos README now also documents Chronos-3. This base case stays on Chronos-2 because that model card is already in this catalog and runs on CPU.
+
+## Starting points
+
+These are examples, not a required list.
+
+- Compare three time-series foundation models on one ISO.
+- Evaluate a grid foundation model on one OPF case.
+- Use weather covariates with a multivariate forecaster.
+- Bring your own open-models problem and a before vs after number.
 
 ## How to prepare
 
-1. Run the Chronos-2 baseline from the repo root.
-2. Compare it with a seasonal naive guess on the same CISO series.
+1. Run the Chronos-2 vs seasonal naive base case from the repo root.
+2. Change one thing and record before vs after.
 3. Read [Foundation Models for the Electric Power Grid](https://arxiv.org/abs/2407.09434) if your track needs a grid model, or the [Chronos paper](https://arxiv.org/abs/2403.07815) if you need a forecast.
+
+## Add your case
+
+Organizers, sponsors, and participants can propose a case or a reference. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## References
 

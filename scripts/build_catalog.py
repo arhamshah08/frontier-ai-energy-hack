@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build hack-2/catalog.json from mined sources plus live GitHub/HF/arXiv metadata.
+"""Build catalog.json from mined sources plus live GitHub/HF/arXiv metadata.
 
 Read-only: GitHub GraphQL, Hugging Face API, arXiv API, HTTP link checks.
 Does not star, fork, comment, or open issues.
@@ -17,9 +17,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-HACK2 = ROOT / "hack-2"
-OUT = HACK2 / "catalog.json"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "catalog.json"
 CACHE = Path("/tmp/hack2-research")
 UA = "Mozilla/5.0 (compatible; energy-hack-catalog/1.0; research)"
 

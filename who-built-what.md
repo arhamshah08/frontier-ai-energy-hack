@@ -1,8 +1,8 @@
 # Who built what
 
-[Start here](START-HERE.md) · [Hack 2 home](README.md) · [Catalog](catalog.json)
+[Start here](START-HERE.md) · [Home](README.md) · [Catalog](catalog.json)
 
-A builder index for Hack 2. Each row credits the organization or person and links the project. This repo did not build these tools.
+A builder index for this pack. Each row credits the organization or person and links the project. This repo did not build these tools.
 
 ## National labs
 

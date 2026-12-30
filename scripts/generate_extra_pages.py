@@ -7,7 +7,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path("/workspace/hack-2")
+ROOT = Path(__file__).resolve().parents[1]
 POSTS = Path("/home/ubuntu/.cursor/projects/workspace/uploads/posts_finds_8326.csv")
 COMPS = json.loads(Path("/tmp/hack2-pass2/competitions_seed.json").read_text())
 
@@ -31,7 +31,7 @@ def talks():
     ]
     parts = [
         "# Talks and posts\n\n",
-        "[Hack 2 home](README.md) · [Catalog](catalog.json)\n\n",
+        "[Home](README.md) · [Catalog](catalog.json)\n\n",
         "Public LinkedIn and X posts found through search, without logging in. ",
         "Each row credits the author and links the post. These posts are pointers, not endorsements.\n\n",
         f"_{len(rows)} posts._\n",
@@ -57,7 +57,7 @@ def talks():
 def competitions():
     parts = [
         "# Competitions, challenges, prizes, and hackathons\n\n",
-        "[Hack 2 home](README.md) · [Catalog](catalog.json) · [Problem statements](problem-statements.md)\n\n",
+        "[Home](README.md) · [Catalog](catalog.json) · [Problem statements](problem-statements.md)\n\n",
         "AI and energy contests since about 2015. Credit belongs to the named organizers. ",
         "Winning-solution repos are listed when they are public.\n\n",
         f"_{len(COMPS)} contests._\n\n",
@@ -100,7 +100,7 @@ PROBLEMS = [
 def problems():
     parts = [
         "# Problem statements\n\n",
-        "[Hack 2 home](README.md) · [Competitions](competitions.md)\n\n",
+        "[Home](README.md) · [Competitions](competitions.md)\n\n",
         "Concrete 24-hour problems drawn from public competitions, papers, and operator pain points. ",
         "Each row names data, a baseline, a metric, and a scope that fits one day.\n",
     ]
@@ -189,8 +189,8 @@ BUILDERS = {
 def builders():
     parts = [
         "# Who built what\n\n",
-        "[Hack 2 home](README.md) · [Catalog](catalog.json)\n\n",
-        "A builder index for Hack 2. Each row credits the organization or person and links the project. ",
+        "[Home](README.md) · [Catalog](catalog.json)\n\n",
+        "A builder index for this pack. Each row credits the organization or person and links the project. ",
         "This repo did not build these tools.\n",
     ]
     n = 0

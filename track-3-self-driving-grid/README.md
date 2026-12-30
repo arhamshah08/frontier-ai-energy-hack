@@ -1,8 +1,8 @@
 # Track 3: Self-driving grid
 
-[Start here](../START-HERE.md) · [Hack 2 home](../README.md) · [FAQ](../FAQ.md) · [Glossary](../GLOSSARY.md) · [References](references.md) · [Credits](../CREDITS.md)
+[Start here](../START-HERE.md) · [Home](../README.md) · [FAQ](../FAQ.md) · [Glossary](../GLOSSARY.md) · [References](references.md) · [Credits](../CREDITS.md)
 
-Prep guide for participants. The catalog tables live in [references.md](references.md).
+Prep guide for participants. Catalog tables live in [references.md](references.md). Example challenges are starting points. You may bring your own problem within this theme.
 
 ## The case
 
@@ -12,57 +12,21 @@ Who has the problem: transmission operators, and teams that build assistants for
 
 Why it matters: a late or unsafe action can cascade into a blackout. A useful agent has to survive scenarios it has not seen.
 
-What exists today: [Grid2Op](https://github.com/Grid2op/grid2op) simulators, public L2RPN contests, and open agents such as [l2rpn-baselines](https://github.com/Grid2op/l2rpn-baselines). Flexibility tools such as [CityLearn](https://github.com/citylearn-project/CityLearn) sit next to this track.
+What exists today: [Grid2Op](https://github.com/Grid2op/grid2op) simulators, public L2RPN contests, and open agents such as [l2rpn-baselines](https://github.com/Grid2op/l2rpn-baselines).
 
 New words: Grid2Op, L2RPN, topology, chronic, DER, VPP. Plain definitions are in [GLOSSARY.md](../GLOSSARY.md).
 
-## Your goal
+## Base case
 
-Survive the most Grid2Op scenarios.
+Run the Grid2Op do-nothing agent on `l2rpn_case14_sandbox`. On a quiet start it survives 50 steps.
 
-| Item | Value |
-|---|---|
-| Deliverable | A Devpost entry that links the GitHub repo, `results.json` from the benchmark harness, a demo video, and slides. The repo holds the agent, the survival table, and one replay |
-| Metric | Number of scenarios survived. Also report steps survived and decision time |
-| First locked number | 50 steps survived on `l2rpn_case14_sandbox` with `DoNothingAgent` and a quiet start |
-| Later locked baseline | DoNothing, then a public agent from l2rpn-baselines, on the same public scenarios |
+The ask: improve the base case on one number of your choice and show before vs after. Examples: steps survived, scenarios survived, max line loading, or decision time.
 
-This repo does not publish an official Hack 2 judging sheet. The metric comes from [problem-statements.md](../problem-statements.md) (keep a Grid2Op sandbox alive longer than DoNothing; survival steps) and from public L2RPN contests, which score survival on hidden scenarios. The official Hack 2 scenario list is **proposed**.
+This repo does not publish an official judging sheet.
 
-## How to submit
+### Grid2Op do-nothing agent
 
-Submit on Devpost. Link: **TBD**. Put everything else on that Devpost entry: GitHub repo, `results.json` from the benchmark harness, demo video, and slides. The benchmark harness and the `results.json` fields are **TBD**.
-
-1. Open the Devpost page (link **TBD**) and start a draft entry.
-2. Link the GitHub repo.
-3. Add `results.json` from the benchmark harness.
-4. Add a demo video and slides.
-5. Submit the draft by the checkpoint (time **TBD**).
-6. Submit the final Devpost entry at code freeze (time **TBD**).
-
-Event sequence, with no dates in this repo yet:
-
-1. Draft submission by the checkpoint.
-2. Final Devpost deadline at code freeze.
-3. Benchmark runs on the linked repos.
-4. Expo judging.
-5. Finalists.
-6. Awards.
-
-## Given to you
-
-| What | Where |
-|---|---|
-| Simulator | [Grid2Op](https://github.com/Grid2op/grid2op), environment `l2rpn_case14_sandbox` |
-| Public practice scenarios | The sandbox chronics that download on first run (about 294 MB) |
-| Public agents | [l2rpn-baselines](https://github.com/Grid2op/l2rpn-baselines), [GridSentinel](https://github.com/kaust-merge/GridSentinel) |
-| Larger public case | `l2rpn_wcci_2022` (118-bus), named in [problem-statements.md](../problem-statements.md) |
-| Shared models | Load forecasts from the [open models toolbox](../open-models/README.md) |
-| Hidden final tests | **Proposed** for Hack 2. Public L2RPN contests already use hidden scenarios; see [competitions.md](../competitions.md) |
-
-### Your first runnable baseline
-
-Use [Grid2Op](https://github.com/Grid2op/grid2op), credited to RTE France and the Grid2Op contributors. Install from the official docs and README: `pip install grid2op` ([quickstart](https://grid2op.readthedocs.io/en/latest/quickstart.html)) or `pip3 install grid2op` ([GitHub README](https://github.com/Grid2op/grid2op)). The environment loop follows that quickstart. The first agent is `DoNothingAgent`, the do-nothing baseline named on this track's 24-hour path.
+Use [Grid2Op](https://github.com/Grid2op/grid2op), credited to RTE France and the Grid2Op contributors. Install from the official docs: `pip install grid2op` ([quickstart](https://grid2op.readthedocs.io/en/latest/quickstart.html)). The first agent is `DoNothingAgent`.
 
 You need Python 3.10 or newer, a laptop CPU, and internet for the first environment download. The sandbox data is about 294 MB and lands in `~/data_grid2op`.
 
@@ -97,17 +61,27 @@ PY
 
 On Windows, activate with `.venv\Scripts\activate`.
 
-You should see 50 steps survived, `episode finished: False`, and a max line loading ratio below 1.0 on a quiet sandbox start. That survival count is the number a later agent must beat. `rho` is line loading as a fraction of the thermal limit. `1.0` means 100 percent.
+You should see 50 steps survived, `episode finished: False`, and a max line loading ratio below 1.0 on a quiet sandbox start. `rho` is line loading as a fraction of the thermal limit. `1.0` means 100 percent.
 
 A later step is LightSim2Grid for speed, then a public agent from [l2rpn-baselines](https://github.com/Grid2op/l2rpn-baselines).
 
-## How to prepare before the event
+## Starting points
 
-1. Install Python 3.10 or newer and run the DoNothing baseline above.
-2. Run the same loop on more sandbox chronics and write down survival.
-3. Read the must-read list below.
-4. Pick one approach: a reconnect rule, a public L2RPN agent, or a small RL agent.
-5. Skim [problem-statements.md](../problem-statements.md) Track 3 and keep one row.
+These are examples, not a required list.
+
+- Keep a Grid2Op sandbox alive longer than the do-nothing agent.
+- Reproduce a public L2RPN agent on a larger case.
+- Cut CityLearn neighborhood peak and carbon.
+- Forecast day-ahead load with an open model.
+- Bring your own self-driving-grid problem and a before vs after number.
+
+More rows: [problem-statements.md](../problem-statements.md).
+
+## How to prepare
+
+1. Install Python 3.10 or newer and run the do-nothing base case above.
+2. Change one thing and record before vs after.
+3. Optional: run more sandbox chronics and write down survival.
 
 Must-read (5):
 
@@ -119,11 +93,19 @@ Must-read (5):
 
 ## Approaches that have worked
 
-- Start from DoNothing, then reconnect a line or shed load only when `rho` is high. That is the first Track 3 row in [problem-statements.md](../problem-statements.md).
+- Start from DoNothing, then reconnect a line or shed load only when `rho` is high.
 - Clone a public baseline: [l2rpn-baselines](https://github.com/Grid2op/l2rpn-baselines) or [RL2Grid](https://github.com/emarche/RL2Grid).
 - L2RPN WCCI 2022 winner: [enliteAI Maze](https://github.com/enlite-ai/maze-l2rpn-2022-submission).
 - L2RPN Paris Region 2023 winner: [La Javaness agent](https://github.com/lajavaness/l2rpn-2023-ljn-agent).
 - L2RPN AI4REALNET 2026 winner: [KAUST GridSentinel](https://github.com/kaust-merge/GridSentinel). Contest page: [AI4REALNET](https://ai4realnet.eu/ai-competitions/).
+
+## Add your case
+
+Organizers, sponsors, and participants can propose a case or a reference. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## How to submit
+
+Submit on Devpost. Link: **TBD**. The entry links the GitHub repo, `results.json`, a demo video, and slides. Sequence: draft by checkpoint, final at code freeze, benchmark on linked repos, expo judging, finalists, awards. No dates in this repo yet.
 
 ## References
 

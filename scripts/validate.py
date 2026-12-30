@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate hack-2/catalog.json. No dependencies."""
+"""Validate catalog.json from the repo root. No dependencies."""
 import json
 import sys
 from collections import Counter

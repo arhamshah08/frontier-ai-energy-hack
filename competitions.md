@@ -1,6 +1,6 @@
 # Competitions, challenges, prizes, and hackathons
 
-[Start here](START-HERE.md) · [Hack 2 home](README.md) · [Catalog](catalog.json) · [Problem statements](problem-statements.md)
+[Start here](START-HERE.md) · [Home](README.md) · [Catalog](catalog.json) · [Problem statements](problem-statements.md)
 
 AI and energy contests since about 2015. Credit belongs to the named organizers. Winning-solution repos are listed when they are public.
 
@@ -35,7 +35,7 @@ _32 unique contests on this page. The catalog has 33 competition rows because Ci
 | MIT Energy and Climate Hack | MIT | annual | Student hackathon on energy and climate, including solar forecasting and grid challenges. | Challenge-specific | Judged demos | Yearly team prizes | [link](https://www.mitenergyhack.org/) |
 | Watt The Hack Melbourne | Monash DeepNeuron and MLAI | 2026 | Smart home and grid guardian tracks with a scored grid simulation. | Watt The Hack platform | Hidden-scenario cost and reliability | Hackathon prizes | [link](https://watt-the-hack.com/) |
 | Open Scientific Intelligence Hackathon | OSI / LLM Hackathon community, MIT and UNSW hubs | 2023-2026 | Open models, agents, and scientific software, including energy and physical-science tracks. | Challenge-specific | Judged projects | Hub prizes | [link](https://llmhackathon.github.io/) |
-| SF x MIT Hack Day Energy | MIT, Sundai Club, AI Tinkerers | 2026 | Grid-friendly compute: sites, capacity, loads, and aggregation. | Hack 1 catalog | Judged demos | Hack day prizes | [link](https://sf.aitinkerers.org/hackathons/h_ydLnsTDwQ3M/handbook) |
+| SF x MIT Hack Day Energy | MIT, Sundai Club, AI Tinkerers | 2026 | Grid-friendly compute: sites, capacity, loads, and aggregation. | Event handbook | Judged demos | Hack day prizes | [link](https://sf.aitinkerers.org/hackathons/h_ydLnsTDwQ3M/handbook) |
 | Cool Quiet City BuildSys 2023 | NUS and ACM BuildSys | 2023 | Predict smartwatch-reported heat and noise from digital-twin metrics. | Kaggle competition data | Prediction error | Kaggle leaderboard | [link](https://buildsys.acm.org/2023/program/) |
 | ADRENALIN load disaggregation | ADRENALIN / CodaLab | 2024 | Disaggregate building energy use from aggregate measurements. | Challenge dataset | Disaggregation accuracy | Challenge leaderboard | [link](https://codalab.lisn.upsaclay.fr/) |
 | Climate Change AI workshop series | Climate Change AI | 2019-2026 | NeurIPS, ICML, and ICLR workshops on ML for climate and energy, including power systems. | Paper tracks | Peer review | Accepted papers | [link](https://www.climatechange.ai/events) |
