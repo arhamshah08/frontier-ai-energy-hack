@@ -6,7 +6,7 @@ Ten questions a newcomer is likely to ask. Answers point into this repo. Catalog
 
 ## 1. What is this repo, and where do I start?
 
-This repo is a prep pack for the Frontier AI x Energy open-models hackathon.
+This repo is a prep pack for the Frontier AI x Energy hackathon. Theme: open models and AI, used across all three tracks.
 
 Start at [START-HERE.md](START-HERE.md) or the [one-page prep sheet](../prep/PREP.md). Then open one track page, run its base case, and beat the base case on the metric you care about most: cost, speed, energy, or reliability. [catalog.json](../references/catalog.json) is a long machine-readable list for search and agents.
 
@@ -19,7 +19,6 @@ Pick by the work you already know how to do.
 | [Track 1](../tracks/track-1-grid-algorithms/README.md) | Can an agent write a better grid solver? | [pandapower](https://github.com/e2nIEE/pandapower) |
 | [Track 2](../tracks/track-2-intelligence-per-joule/README.md) | How much intelligence do you get per joule? | [CodeCarbon](https://github.com/mlco2/codecarbon) |
 | [Track 3](../tracks/track-3-self-driving-grid/README.md) | Can software operate the grid safely in real time? | [Grid2Op](https://github.com/Grid2op/grid2op) |
-| [Open models](../tracks/open-models/README.md) | Shared toolbox: which open grid and time-series models can you download today? | [Chronos](https://github.com/amazon-science/chronos-forecasting) |
 
 A fuller match by background is on [START-HERE.md](START-HERE.md). Teams may bring their own problem within the theme.
 
@@ -32,7 +31,7 @@ For the first base cases you need a laptop, Python 3.10 or newer, and internet f
 | Track 1 pandapower | None | CPU is enough |
 | Track 2 CodeCarbon | None | Measures or estimates local CPU, GPU, and RAM energy |
 | Track 3 Grid2Op | None | First run downloads the sandbox data, about 294 MB |
-| Open models Chronos-2 | None | CPU works. A GPU is faster, not required |
+| Optional Track 3 Chronos-2 forecast | None | CPU works. A GPU is faster, not required |
 
 Later work can need more:
 
@@ -50,7 +49,6 @@ Open the track page and copy the commands under **Base case**.
 | Track 1 | [track-1-grid-algorithms/README.md](../tracks/track-1-grid-algorithms/README.md) |
 | Track 2 | [track-2-intelligence-per-joule/README.md](../tracks/track-2-intelligence-per-joule/README.md) |
 | Track 3 | [track-3-self-driving-grid/README.md](../tracks/track-3-self-driving-grid/README.md) |
-| Open models | [open-models/README.md](../tracks/open-models/README.md) |
 
 Each base case uses a catalog tool and follows that tool's public install docs. After it prints a score, change one thing and run it again.
 
@@ -74,8 +72,7 @@ Use [problem-statements.md](../references/problem-statements.md) as starting poi
 
 - Track 1: run pandapower case14 AC-OPF, then change one solver setting or warm start.
 - Track 2: record CodeCarbon accuracy, joules, and accuracy per joule on the fixed task set, then change the solver or the model.
-- Track 3: beat a Grid2Op do-nothing agent on the sandbox grid.
-- Open models: forecast CISO load with Chronos-2 and compare with seasonal naive.
+- Track 3: beat a Grid2Op do-nothing agent on the sandbox grid. Optional: forecast CISO load with Chronos-2 and feed that forecast to the agent.
 
 You may also bring your own problem within the theme.
 
@@ -110,7 +107,7 @@ Counts in this pack:
 | Track 1 | 443 |
 | Track 2 | 314 |
 | Track 3 | 303 |
-| Open models | 119 |
+| Open models catalog slice | 119 |
 | Total | 1179 |
 | Competition rows in catalog.json | 33 |
 | Unique contests on competitions.md | 32 |

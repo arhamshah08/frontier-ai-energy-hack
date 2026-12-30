@@ -51,6 +51,7 @@
       background: #f7fbfc;
       break-inside: avoid;
     }
+    .card.wide { grid-column: 1 / -1; }
     .card h2 {
       margin: 0 0 3px;
       font-size: 9.4pt;
@@ -96,9 +97,9 @@
   </style>
 </head>
 <body>
-  <p class="kicker">MIT x Stanford · 24 hours · open models</p>
+  <p class="kicker">MIT x Stanford · 24 hours</p>
   <h1>Frontier AI x Energy: one-page prep</h1>
-  <p class="lead">Teams pick a track, run the base case that already works, then beat the base case on the metric they care about most: cost, speed, energy, or reliability. Show before vs after. Submit on Devpost (link TBD) with the GitHub repo, results.json, a demo video, and slides.</p>
+  <p class="lead">Theme: open models and AI, used across all three tracks. Teams pick a track, run the base case that already works, then beat the base case on the metric they care about most: cost, speed, energy, or reliability. Show before vs after. Submit on Devpost (link TBD) with the GitHub repo, results.json, a demo video, and slides.</p>
 
   <div class="grid">
     <section class="card">
@@ -135,7 +136,7 @@
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card wide">
       <h2>Track 3. The Self-Driving Grid</h2>
       <p class="base"><strong>Base case:</strong> Grid2Op do-nothing agent on l2rpn_case14_sandbox. Quiet start survives 50 steps (RTE France / Grid2Op).</p>
       <p class="base">Beat the base case on the metric you care about most: steps survived, line loading, or decision time.</p>
@@ -148,22 +149,7 @@
       <ul>
         <li><a href="https://grid2op.readthedocs.io/en/latest/quickstart.html">Grid2Op quickstart</a> · RTE France / Grid2Op</li>
         <li><a href="https://github.com/Grid2op/grid2op">Grid2Op notebooks and repo</a> · RTE France / Grid2Op</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>Open models toolbox</h2>
-      <p class="base"><strong>Base case:</strong> Chronos-2 24h CISO forecast vs seasonal naive (Amazon Science). Shared toolbox, not a fourth track.</p>
-      <p class="base">Beat the base case on the metric you care about most: forecast error, runtime, or a grid-model score your track uses.</p>
-      <p class="label">Learn in 1 hour</p>
-      <ul>
-        <li><a href="https://www.youtube.com/watch?v=Qft6eZ4zx1E">GridFM: Towards Foundation Models for the Electric Grid</a> · Thomas Brunschwiler and Kibaek Kim, LF Energy · 30:57</li>
-        <li><a href="https://www.youtube.com/watch?v=wSc76uFpFKg">Chronos-2: From Univariate to Universal Forecasting</a> · AutoML Seminars · 47:35</li>
-      </ul>
-      <p class="label">Hands-on</p>
-      <ul>
-        <li><a href="https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/">Chronos-2 quickstart</a> · Amazon Science</li>
-        <li><a href="https://github.com/amazon-science/chronos-forecasting">chronos-forecasting</a> · Amazon Science</li>
+        <li>Optional: <a href="https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/">Chronos-2 quickstart</a> · Amazon Science, if a forecast should feed the agent</li>
       </ul>
     </section>
   </div>

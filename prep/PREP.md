@@ -1,6 +1,8 @@
 # Frontier AI x Energy: one-page prep
 
-MIT x Stanford. 24 hours. Open models.
+MIT x Stanford. 24 hours.
+
+Theme: open models and AI, used across all three tracks.
 
 Teams pick a track, run the base case that already works, then beat the base case on the metric they care about most: cost, speed, energy, or reliability. Show before vs after. Submit on Devpost (link TBD) with the GitHub repo, `results.json`, a demo video, and slides.
 
@@ -57,22 +59,7 @@ Beat the base case on the metric you care about most: steps survived, line loadi
 
 - [Grid2Op quickstart](https://grid2op.readthedocs.io/en/latest/quickstart.html) · RTE France / Grid2Op
 - [Grid2Op notebooks and repo](https://github.com/Grid2op/grid2op) · RTE France / Grid2Op
-
-## Open models toolbox
-
-**Base case:** Chronos-2 24h CISO forecast vs seasonal naive (Amazon Science). Shared toolbox, not a fourth track.
-
-Beat the base case on the metric you care about most: forecast error, runtime, or a grid-model score your track uses.
-
-**Learn in 1 hour**
-
-- [GridFM - Towards Foundation Models for the Electric Grid - Thomas Brunschwiler & Kibaek Kim](https://www.youtube.com/watch?v=Qft6eZ4zx1E) · LF Energy · 30:57
-- [Chronos-2: From Univariate to Universal Forecasting](https://www.youtube.com/watch?v=wSc76uFpFKg) · AutoML Seminars · 47:35
-
-**Hands-on**
-
-- [Chronos-2 quickstart](https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/) · Amazon Science
-- [chronos-forecasting](https://github.com/amazon-science/chronos-forecasting) · Amazon Science
+- Optional: [Chronos-2 quickstart](https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/) · Amazon Science, if a forecast should feed the agent
 
 ## Before the event
 

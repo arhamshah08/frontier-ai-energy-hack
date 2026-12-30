@@ -1,6 +1,6 @@
-# Open models references
+# Open models catalog
 
-[Prep guide](README.md) · [Home](../../README.md) · [Catalog](../../references/catalog.json) · [Credits](../../references/CREDITS.md)
+[Catalog notes](README.md) · [Home](../../README.md) · [Catalog](../catalog.json) · [Credits](../CREDITS.md)
 
 Catalog tables for this section. Every entry credits the named authors and organizations. This repo only catalogs them.
 

@@ -10,7 +10,7 @@ This pack grew out of the [energy-hack resource pack](https://github.com/arhamsh
 
 The first catalog entries came from the Frontier AI x Energy landscape page: learning resources, 24-hour build paths, repos, papers, people, communities, and foundation models for the three tracks.
 
-The CISO hourly file in `references/data/` is public-domain EIA-930 demand, cleaned for the Chronos-2 base case.
+The CISO hourly file in `references/data/` is public-domain EIA-930 demand, cleaned for the optional Track 3 Chronos-2 forecast.
 
 ## Lists and directories mined
 

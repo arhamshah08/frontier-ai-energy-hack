@@ -174,4 +174,4 @@ Plain definitions for jargon used in this pack. Each term has one beginner link.
 | Base case | A simple first run that already works. Teams beat it on the metric they care about most and show before vs after. | [Start here](START-HERE.md) |
 | Frontier AI | Current high-capability AI systems, including large models and agents. | [Home](../README.md) |
 | LLM | Large language model. A model that reads and writes text, and can edit code. | [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) |
-| Open models | Downloadable models listed in [open-models](../tracks/open-models/README.md). | [open-models README](../tracks/open-models/README.md) |
+| Open models | Downloadable models used across the three tracks. Catalog slice: [open models](../references/open-models/README.md). | [open models catalog](../references/open-models/README.md) |

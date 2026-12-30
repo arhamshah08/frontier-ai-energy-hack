@@ -148,4 +148,4 @@ Submit on Devpost. Link: **TBD**. The entry links the GitHub repo, `results.json
 
 ## References
 
-Full catalog tables for this track: [references.md](references.md). Shared downloadable models: [open models](../open-models/README.md). Credits: [CREDITS.md](../../references/CREDITS.md).
+Full catalog tables for this track: [references.md](references.md). Theme catalog for downloadable models: [open models](../../references/open-models/README.md). Credits: [CREDITS.md](../../references/CREDITS.md).

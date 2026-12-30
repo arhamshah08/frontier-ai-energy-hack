@@ -65,6 +65,50 @@ You should see 50 steps survived, `episode finished: False`, and a max line load
 
 A later step is LightSim2Grid for speed, then a public agent from [l2rpn-baselines](https://github.com/Grid2op/l2rpn-baselines).
 
+### Optional: Chronos-2 forecast for the grid agent
+
+A load forecast can feed a Track 3 agent. This is optional. The Grid2Op do-nothing run above stays the first base case.
+
+Use [Chronos](https://github.com/amazon-science/chronos-forecasting), credited to Amazon Science. Install `pip install "chronos-forecasting>=3.0"` from the [Chronos README](https://github.com/amazon-science/chronos-forecasting). The [Chronos-2 quickstart](https://amazon-science.github.io/chronos-forecasting/latest/chronos-2/quickstart/) says CPU works with `device_map="cpu"`. The CISO series is in [references/data/ciso_hourly_2025.csv](../../references/data/ciso_hourly_2025.csv), public-domain EIA-930 data.
+
+```bash
+pip install "chronos-forecasting>=3.0"
+pip install "pandas[pyarrow]"
+python3 - <<'PY'
+import pandas as pd
+from chronos import BaseChronosPipeline
+
+pipeline = BaseChronosPipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
+
+df = pd.read_csv("references/data/ciso_hourly_2025.csv", parse_dates=["utc_time_end"])
+ciso = df.sort_values("utc_time_end")
+holdout = ciso.tail(24)
+history = ciso.iloc[:-24]
+context = history.tail(24 * 14)
+actual = holdout["demand_mw"].astype(float).to_numpy()
+naive = history.tail(24)["demand_mw"].astype(float).to_numpy()
+
+context_df = pd.DataFrame({
+    "item_id": "CISO",
+    "timestamp": context["utc_time_end"].dt.tz_localize(None),
+    "target": context["demand_mw"].astype(float),
+})
+pred_df = pipeline.predict_df(
+    context_df,
+    prediction_length=24,
+    quantile_levels=[0.1, 0.5, 0.9],
+)
+forecast = pred_df["0.5"].astype(float).to_numpy()
+mae_model = abs(forecast - actual).mean()
+mae_naive = abs(naive - actual).mean()
+print("forecast rows:", len(pred_df))
+print("Chronos-2 MAE MW:", round(float(mae_model), 1))
+print("seasonal naive MAE MW:", round(float(mae_naive), 1))
+PY
+```
+
+Seasonal naive copies demand from the same hour one day earlier. A later agent can read this forecast before it acts. More downloadable models: [open models catalog](../../references/open-models/README.md).
+
 ## Starting points
 
 These are examples, not a required list.
@@ -109,4 +153,4 @@ Submit on Devpost. Link: **TBD**. The entry links the GitHub repo, `results.json
 
 ## References
 
-Full catalog tables for this track: [references.md](references.md). Shared downloadable models: [open models](../open-models/README.md). Credits: [CREDITS.md](../../references/CREDITS.md).
+Full catalog tables for this track: [references.md](references.md). Theme catalog for downloadable models: [open models](../../references/open-models/README.md). Credits: [CREDITS.md](../../references/CREDITS.md).

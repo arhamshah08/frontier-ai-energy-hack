@@ -19,7 +19,6 @@ Name or org (optional):
 - [ ] Track 1: Grid algorithms
 - [ ] Track 2: Intelligence per joule
 - [ ] Track 3: Self-driving grid
-- [ ] Open models toolbox
 - [ ] A new theme inside Frontier AI x Energy
 
 ## Case

@@ -164,7 +164,7 @@ _443 catalog entries in this section._
 
 ## Models (Hugging Face and open weights) (0)
 
-_None in this track. See other track pages and `catalog.json`._
+_None in this section. See other pages and `catalog.json`._
 
 ## Datasets (16)
 

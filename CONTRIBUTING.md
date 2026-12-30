@@ -40,4 +40,5 @@ Open a GitHub issue with the **New reference** template, or send a pull request.
 | 1. Grid algorithms | [track-1-grid-algorithms](tracks/track-1-grid-algorithms/README.md) |
 | 2. Intelligence per joule | [track-2-intelligence-per-joule](tracks/track-2-intelligence-per-joule/README.md) |
 | 3. Self-driving grid | [track-3-self-driving-grid](tracks/track-3-self-driving-grid/README.md) |
-| Open models | [open-models](tracks/open-models/README.md) |
+
+Theme catalog for downloadable models: [references/open-models](references/open-models/README.md).

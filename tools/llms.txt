@@ -1,6 +1,6 @@
 # Frontier AI x Energy
 
-> Open-models hackathon pack: three tracks, a runnable base case on each, and credited references. Open models are a shared toolbox. The catalog is a reference.
+> Hackathon pack: three tracks, a runnable base case on each, and credited references. Theme: open models and AI, used across all three tracks. The catalog is a reference.
 
 Agents: read tools/AGENTS.md, then the matching track README. Humans: start at guide/START-HERE.md or prep/PREP.md.
 
@@ -19,7 +19,7 @@ Agents: read tools/AGENTS.md, then the matching track README. Humans: start at g
 - [Track 1](../tracks/track-1-grid-algorithms/README.md)
 - [Track 2](../tracks/track-2-intelligence-per-joule/README.md)
 - [Track 3](../tracks/track-3-self-driving-grid/README.md)
-- [Open models toolbox](../tracks/open-models/README.md)
+- [Open models catalog](../references/open-models/README.md)
 - [CISO hourly data](../references/data/README.md)
 - [competitions](../references/competitions.md)
 - [problem statements](../references/problem-statements.md)

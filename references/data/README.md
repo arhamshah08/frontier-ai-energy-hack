@@ -6,7 +6,7 @@ Hourly California ISO (CISO) demand for 2025. Public domain US government data f
 |---|---|---|
 | [ciso_hourly_2025.csv](ciso_hourly_2025.csv) | 8,760 | `ba`, `utc_time_end`, `demand_mw` |
 
-The open-models baseline reads this file from the repo root:
+The optional Track 3 Chronos-2 forecast reads this file from the repo root:
 
 ```python
 import pandas as pd

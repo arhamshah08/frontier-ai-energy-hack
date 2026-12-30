@@ -16,6 +16,7 @@ These rows are examples. Teams may bring their own problem within the theme. If 
 | Reproduce Learning to Fix on a public UC set | EPRI-style UC instances or PGLib-UC | UnitCommitment.jl | Gap and speedup versus full MILP | Predict binaries, fix a confident subset, solve the reduced MILP. |
 | Score an ML OPF surrogate on topology changes | OPFData N-1 split | OPFData loaders | Cost MAPE and feasibility F1 | Train a small GNN, test on unseen outages, reject infeasible outputs. |
 | Find a hosting-capacity limit on a public feeder | A SimBench or IEEE feeder | pandapower or OpenDSS | Voltage and thermal violations | Increase DER in steps and record the first violation. |
+| Evaluate a grid foundation model on one OPF case | OPFData or PGLearn | GridSFM or GENCO | Cost error and feasibility | Evaluate zero-shot, then a short fine-tune if the toolkit allows. |
 
 ## Track 2: Intelligence per joule
 
@@ -37,11 +38,5 @@ These rows are examples. Teams may bring their own problem within the theme. If 
 | Forecast day-ahead load with an open foundation model | EIA-930 or DE-LU benchmark | Chronos-2 or TimesFM | MAE versus seasonal naive | Zero-shot forecast one balancing authority for 14 days. |
 | Schedule EV charging against a transformer limit | EV2Gym default scenario | EV2Gym | Unserved energy and peak | Compare uncontrolled charging with a simple valley-filling rule. |
 | Dispatch a battery against public prices | A public price series | FlexMeasures or a CVXPY script | Cost and constraint violations | Optimize one week of charge and discharge. |
-
-## Open models
-
-| Problem | Data or simulator | Baseline | Metric | 24-hour scope |
-|---|---|---|---|---|
 | Compare three time-series foundation models on one ISO | EIA-930 hourly load | Chronos-2, TimesFM, Moirai | MAE and runtime | Zero-shot all three, plot errors, note licenses. |
-| Evaluate a grid foundation model on one OPF case | OPFData or PGLearn | GridSFM or GENCO | Cost error and feasibility | Evaluate zero-shot, then a short fine-tune if the toolkit allows. |
 | Use weather covariates with a multivariate forecaster | Load plus Open-Meteo temperatures | Moirai or OpenSTEF | MAE with and without weather | Add temperature, measure the lift, keep the simpler model if it wins. |

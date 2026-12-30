@@ -19,13 +19,19 @@ TRACKS = {
     "track-1": ROOT / "tracks" / "track-1-grid-algorithms" / "references.md",
     "track-2": ROOT / "tracks" / "track-2-intelligence-per-joule" / "references.md",
     "track-3": ROOT / "tracks" / "track-3-self-driving-grid" / "references.md",
-    "open-models": ROOT / "tracks" / "open-models" / "references.md",
+    "open-models": ROOT / "references" / "open-models" / "references.md",
 }
 REF_TITLES = {
     "track-1": "Track 1 references",
     "track-2": "Track 2 references",
     "track-3": "Track 3 references",
-    "open-models": "Open models references",
+    "open-models": "Open models catalog",
+}
+NAV = {
+    "track-1": "[Prep guide](README.md) · [Home](../../README.md) · [Catalog](../../references/catalog.json) · [Credits](../../references/CREDITS.md)\n\n",
+    "track-2": "[Prep guide](README.md) · [Home](../../README.md) · [Catalog](../../references/catalog.json) · [Credits](../../references/CREDITS.md)\n\n",
+    "track-3": "[Prep guide](README.md) · [Home](../../README.md) · [Catalog](../../references/catalog.json) · [Credits](../../references/CREDITS.md)\n\n",
+    "open-models": "[Catalog notes](README.md) · [Home](../../README.md) · [Catalog](../catalog.json) · [Credits](../CREDITS.md)\n\n",
 }
 CATS = [
     ("repo", "Repos and tools"),
@@ -44,7 +50,7 @@ def cell(s):
 
 def table(rows, category):
     if not rows:
-        return "_None in this track. See other track pages and `catalog.json`._\n"
+        return "_None in this section. See other pages and `catalog.json`._\n"
     if category == "paper":
         head = "| Name | Authors | Year | Link | Why it is useful |\n|---|---|---|---|---|\n"
         body = ""
@@ -74,7 +80,7 @@ def render_references(track):
     title = REF_TITLES[track]
     parts = [
         f"# {title}\n\n",
-        "[Prep guide](README.md) · [Home](../../README.md) · [Catalog](../../references/catalog.json) · [Credits](../../references/CREDITS.md)\n\n",
+        NAV[track],
         "Catalog tables for this section. Every entry credits the named authors and organizations. This repo only catalogs them.\n\n",
         f"_{len(mine)} catalog entries in this section._\n",
     ]

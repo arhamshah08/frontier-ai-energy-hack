@@ -81,6 +81,7 @@ PROBLEMS = [
     ("track-1", "Reproduce Learning to Fix on a public UC set", "EPRI-style UC instances or PGLib-UC", "UnitCommitment.jl", "Gap and speedup versus full MILP", "Predict binaries, fix a confident subset, solve the reduced MILP."),
     ("track-1", "Score an ML OPF surrogate on topology changes", "OPFData N-1 split", "OPFData loaders", "Cost MAPE and feasibility F1", "Train a small GNN, test on unseen outages, reject infeasible outputs."),
     ("track-1", "Find a hosting-capacity limit on a public feeder", "A SimBench or IEEE feeder", "pandapower or OpenDSS", "Voltage and thermal violations", "Increase DER in steps and record the first violation."),
+    ("track-1", "Evaluate a grid foundation model on one OPF case", "OPFData or PGLearn", "GridSFM or GENCO", "Cost error and feasibility", "Evaluate zero-shot, then a short fine-tune if the toolkit allows."),
     ("track-2", "Raise intelligence per joule on a laptop", "A 100-question MMLU or MATH slice", "intelligence-per-watt or Zeus", "IPJ and accuracy", "Lock a baseline, apply 4-bit quantization, remeasure joules per query."),
     ("track-2", "Cap reasoning tokens at the energy peak", "A reasoning eval slice", "llama.cpp or vLLM", "Accuracy versus joules", "Sweep max thinking tokens and plot the Pareto front."),
     ("track-2", "Route easy queries to a 1B model", "Mixed easy and hard questions", "A 1B and a 7B open model", "Accuracy and joules versus always-7B", "Add a confidence router and measure the energy saved."),
@@ -92,9 +93,8 @@ PROBLEMS = [
     ("track-3", "Forecast day-ahead load with an open foundation model", "EIA-930 or DE-LU benchmark", "Chronos-2 or TimesFM", "MAE versus seasonal naive", "Zero-shot forecast one balancing authority for 14 days."),
     ("track-3", "Schedule EV charging against a transformer limit", "EV2Gym default scenario", "EV2Gym", "Unserved energy and peak", "Compare uncontrolled charging with a simple valley-filling rule."),
     ("track-3", "Dispatch a battery against public prices", "A public price series", "FlexMeasures or a CVXPY script", "Cost and constraint violations", "Optimize one week of charge and discharge."),
-    ("open-models", "Compare three time-series foundation models on one ISO", "EIA-930 hourly load", "Chronos-2, TimesFM, Moirai", "MAE and runtime", "Zero-shot all three, plot errors, note licenses."),
-    ("open-models", "Evaluate a grid foundation model on one OPF case", "OPFData or PGLearn", "GridSFM or GENCO", "Cost error and feasibility", "Evaluate zero-shot, then a short fine-tune if the toolkit allows."),
-    ("open-models", "Use weather covariates with a multivariate forecaster", "Load plus Open-Meteo temperatures", "Moirai or OpenSTEF", "MAE with and without weather", "Add temperature, measure the lift, keep the simpler model if it wins."),
+    ("track-3", "Compare three time-series foundation models on one ISO", "EIA-930 hourly load", "Chronos-2, TimesFM, Moirai", "MAE and runtime", "Zero-shot all three, plot errors, note licenses."),
+    ("track-3", "Use weather covariates with a multivariate forecaster", "Load plus Open-Meteo temperatures", "Moirai or OpenSTEF", "MAE with and without weather", "Add temperature, measure the lift, keep the simpler model if it wins."),
 ]
 
 
@@ -112,7 +112,6 @@ def problems():
         "track-1": "Track 1: Grid algorithms",
         "track-2": "Track 2: Intelligence per joule",
         "track-3": "Track 3: Self-driving grid",
-        "open-models": "Open models",
     }
     for key, title in titles.items():
         parts.append(f"\n## {title}\n\n")

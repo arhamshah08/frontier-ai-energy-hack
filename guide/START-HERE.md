@@ -16,7 +16,7 @@ Questions and corrections: **arhams@stanford.edu**.
 | 2. Intelligence per joule | Model serving costs energy. | Beat the measured base case on accuracy, joules, accuracy per joule, or latency. | [Track 2](../tracks/track-2-intelligence-per-joule/README.md) |
 | 3. Self-driving grid | A simulated grid fails if lines stay overloaded. | Beat the Grid2Op sandbox base case on survival, line loading, or decision time. | [Track 3](../tracks/track-3-self-driving-grid/README.md) |
 
-Open models is a shared toolbox, not a fourth track: [open-models](../tracks/open-models/README.md).
+Theme: open models and AI, used across all three tracks.
 
 This repo does not publish an event date, venue, Devpost URL, or official judging sheet.
 

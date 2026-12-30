@@ -1,6 +1,8 @@
 # Frontier AI x Energy
 
-Open-models hackathon pack: three tracks, a runnable base case on each, and credited references.
+Hackathon pack: three tracks, a runnable base case on each, and credited references.
+
+Theme: open models and AI, used across all three tracks.
 
 ## Tracks
 
@@ -11,8 +13,6 @@ Beat the base case on the metric you care about most: cost, speed, energy, or re
 | 1. Grid algorithms | AC-OPF or unit commitment that stays feasible and finishes on time. | [Track 1](tracks/track-1-grid-algorithms/README.md) |
 | 2. Intelligence per joule | Useful answers per joule on a measured task set. | [Track 2](tracks/track-2-intelligence-per-joule/README.md) |
 | 3. Self-driving grid | Keep a simulated grid alive when lines overload. | [Track 3](tracks/track-3-self-driving-grid/README.md) |
-
-Shared toolbox: [open models](tracks/open-models/README.md).
 
 ## How to prepare
 

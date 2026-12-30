@@ -2,7 +2,7 @@
 
 Instructions for coding or chat agents using this repo.
 
-This pack is a prep guide for the Frontier AI x Energy open-models hackathon. Three tracks: grid algorithms, intelligence per joule, and the self-driving grid. Open energy and time-series models live in `tracks/open-models/` as a shared toolbox. The catalog is a reference.
+This pack is a prep guide for the Frontier AI x Energy hackathon. Three tracks: grid algorithms, intelligence per joule, and the self-driving grid. Theme: open models and AI, used across all three tracks. Downloadable models are catalogued in `references/open-models/`. The catalog is a reference.
 
 Each track gives a base case that already runs. The ask is to beat that base case on the metric the team cares about most: cost, speed, energy, or reliability. Show before vs after. Example challenges are starting points. Teams may bring their own problem within the theme.
 
@@ -39,9 +39,9 @@ Each track gives a base case that already runs. The ask is to beat that base cas
 | `tracks/track-2-intelligence-per-joule/references.md` | Track 2 catalog tables |
 | `tracks/track-3-self-driving-grid/README.md` | Track 3 case, base case, prep |
 | `tracks/track-3-self-driving-grid/references.md` | Track 3 catalog tables |
-| `tracks/open-models/README.md` | Shared toolbox of downloadable models |
-| `tracks/open-models/references.md` | Open models catalog tables |
-| `references/data/ciso_hourly_2025.csv` | CISO hourly demand for the Chronos-2 base case |
+| `references/open-models/README.md` | Theme catalog of downloadable models |
+| `references/open-models/references.md` | Open models catalog tables |
+| `references/data/ciso_hourly_2025.csv` | CISO hourly demand for the optional Track 3 Chronos-2 forecast |
 | `references/CREDITS.md` | Sources mined for this catalog |
 | `references/competitions.md` | Contests, prizes, and hackathons |
 | `references/problem-statements.md` | Starting-point problem library |
